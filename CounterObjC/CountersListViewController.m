@@ -62,6 +62,14 @@
     [self configure];
 }
 
+- (void)viewDidDisappear:(BOOL)animated {
+    [super viewDidDisappear:animated];
+    
+    for (NSIndexPath *indexPath in self.collectionView.indexPathsForSelectedItems) {
+        [self.collectionView deselectItemAtIndexPath:indexPath animated:animated];
+    }
+}
+
 - (void)setEditing:(BOOL)editing animated:(BOOL)animated {
     [super setEditing:editing animated:animated];
     [[self collectionView] setEditing:editing];
@@ -97,7 +105,31 @@
 // MARK: - Collection View
 
 - (UICollectionViewLayout *)createCollectionViewLayout {
+    
     UICollectionLayoutListConfiguration *configuration = [[UICollectionLayoutListConfiguration alloc] initWithAppearance:UICollectionLayoutListAppearancePlain];
+    
+    __weak CountersListViewController *weakSelf = self;
+    [configuration setTrailingSwipeActionsConfigurationProvider:^UISwipeActionsConfiguration * _Nullable(NSIndexPath * _Nonnull indexPath) {
+        
+        UIContextualAction *deleteAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive title:@"Delete" handler:^(UIContextualAction * _Nonnull action, UICollectionViewListCell * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
+            if (!weakSelf) return completionHandler(NO);
+            CountersListViewController *self = weakSelf;
+            
+            NSManagedObjectID *counterID = [self.dataSource itemIdentifierForIndexPath:indexPath];
+            Counter *counter = [self.context objectWithID:counterID];
+            [self.context deleteObject:counter];
+            
+            os_log_debug(self.logger, "Deleted counter with id: %@", counterID);
+            completionHandler(YES);
+        }];
+        
+        deleteAction.image = [UIImage systemImageNamed:@"trash"];
+        
+        return [UISwipeActionsConfiguration configurationWithActions:@[
+            deleteAction,
+        ]];
+    }];
+    
     return [UICollectionViewCompositionalLayout layoutWithListConfiguration:configuration];
 }
 

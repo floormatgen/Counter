@@ -7,6 +7,8 @@
 
 #import "CoreDataStack.h"
 
+#import "Counter.h"
+
 static CoreDataStack *__coreDataStackSharedStorage;
 
 @interface CoreDataStack ()
@@ -18,7 +20,19 @@ static CoreDataStack *__coreDataStackSharedStorage;
 // TODO: This will return nil when stack creation fails. Handle nil.
 + (CoreDataStack *)sharedStack {
     if (__coreDataStackSharedStorage) return __coreDataStackSharedStorage;
-    __coreDataStackSharedStorage = [[CoreDataStack alloc] initWithError:nil];
+    
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    
+    BOOL inMemory = [defaults boolForKey:@"com.genapps.CounterObjC.in-memory-database"];
+    BOOL addSampleData = [defaults boolForKey:@"com.genapps.CounterObjC.add-sample-data"];
+    
+    __coreDataStackSharedStorage = [[CoreDataStack alloc] initAsInMemory:inMemory error:nil];
+    
+    if (addSampleData) {
+        NSManagedObjectContext *viewContext = __coreDataStackSharedStorage.persistentContainer.viewContext;
+        [CoreDataStack addSampleDataToContext:viewContext];
+    }
+    
     return __coreDataStackSharedStorage;
 }
 
@@ -37,7 +51,7 @@ static CoreDataStack *__coreDataStackSharedStorage;
             [description setOption:yes forKey:NSMigratePersistentStoresAutomaticallyOption];
             
             if (inMemory) {
-                [description setURL:[[NSURL alloc] initWithString:@"/dev/null"]];
+                [description setURL:[[NSURL alloc] initFileURLWithPath:@"/dev/null"]];
             }
             
         }
@@ -61,6 +75,25 @@ static CoreDataStack *__coreDataStackSharedStorage;
 - (BOOL)saveViewContextIfNeededWithError:(NSError **)error {
     if (!self.persistentContainer.viewContext.hasChanges) return YES;
     return [self.persistentContainer.viewContext save:error];
+}
+
+// MARK: - Debug
+
++ (void)addSampleDataToContext:(NSManagedObjectContext *)context {
+    [context performBlockAndWait:^{
+        
+        Counter *counter1 = [[Counter alloc] initWithContext:context];
+        counter1.name = @"Counter 1";
+        
+        Counter *counter2 = [[Counter alloc] initWithContext:context];
+        counter2.name = @"Counter 2";
+        counter2.count = 100;
+        
+        Counter *counter3 = [[Counter alloc] initWithContext:context];
+        counter3.name = @"Counter 3";
+        counter3.count = -100;
+        
+    }];
 }
 
 @end

@@ -16,6 +16,7 @@
     return @[
         [NSSortDescriptor sortDescriptorWithKey:@"name" ascending:YES],
         [NSSortDescriptor sortDescriptorWithKey:@"count" ascending:YES],
+        [NSSortDescriptor sortDescriptorWithKey:@"timestamp" ascending:YES],
     ];
 }
 

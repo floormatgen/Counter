@@ -22,6 +22,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (BOOL)saveViewContextIfNeededWithError:(NSError **)error;
 
+// MARK: Debug
++ (void)addSampleDataToContext:(NSManagedObjectContext *)context;
+
 @end
 
 NS_ASSUME_NONNULL_END
