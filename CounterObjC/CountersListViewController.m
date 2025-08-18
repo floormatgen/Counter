@@ -33,6 +33,7 @@
 
 // MARK: Configuration
 - (void)configure;
+- (void)configureNavigationItem;
 - (void)configureCollectionView;
 - (void)configureFetchedResultsController;
 
@@ -149,6 +150,10 @@
         [configuration setSecondaryText:[NSString stringWithFormat:@"%lld", counter.count]];
         
         [cell setContentConfiguration:configuration];
+        
+        cell.accessories = @[
+            [[UICellAccessoryDelete alloc] init],
+        ];
     }];
     
     _dataSource = [[UICollectionViewDiffableDataSource alloc]
@@ -201,8 +206,16 @@
 // MARK: - Configuration
 
 - (void)configure {
+    [self configureNavigationItem];
     [self configureCollectionView];
     [self configureFetchedResultsController];
+}
+
+- (void)configureNavigationItem {
+    self.navigationItem.rightBarButtonItems = @[
+        self.navigationItem.rightBarButtonItem,
+        self.editButtonItem,
+    ];
 }
 
 

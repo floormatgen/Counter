@@ -31,14 +31,11 @@
             <objects>
                 <viewController id="PNL-mv-eny" customClass="CountersListViewController" sceneMemberID="viewController">
                     <navigationItem key="navigationItem" title="Counters" id="F4p-Qr-Beb">
-                        <rightBarButtonItems>
-                            <barButtonItem title="Item" image="plus" catalog="system" id="51y-UI-eBi">
-                                <connections>
-                                    <action selector="didTapAddButton:" destination="PNL-mv-eny" id="IbM-qH-nTn"/>
-                                </connections>
-                            </barButtonItem>
-                            <barButtonItem systemItem="edit" id="Pnz-x1-Du2"/>
-                        </rightBarButtonItems>
+                        <barButtonItem key="rightBarButtonItem" title="Item" image="plus" catalog="system" id="51y-UI-eBi">
+                            <connections>
+                                <action selector="didTapAddButton:" destination="PNL-mv-eny" id="IbM-qH-nTn"/>
+                            </connections>
+                        </barButtonItem>
                     </navigationItem>
                     <connections>
                         <segue destination="fNL-sJ-sZP" kind="show" identifier="showCounterDetail" id="Bzy-SO-Poo"/>
