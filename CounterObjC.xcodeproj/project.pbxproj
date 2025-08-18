@@ -6,6 +6,23 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		5400E8F12E521AC1006FA4C8 /* CoreDataStack.m in Sources */ = {isa = PBXBuildFile; fileRef = 5400E8F02E521AC1006FA4C8 /* CoreDataStack.m */; };
+		5400E8F52E5225D6006FA4C8 /* CountersListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 5400E8F42E5225D6006FA4C8 /* CountersListViewController.m */; };
+		540B755E2E521033000E512A /* Counter.m in Sources */ = {isa = PBXBuildFile; fileRef = 540B755B2E521033000E512A /* Counter.m */; };
+		54C09AEA2E52E07D00ED45BF /* CounterDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 54C09AE92E52E07D00ED45BF /* CounterDetailViewController.m */; };
+		54C1D14E2E52090200C87D0C /* CounterTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 54C1D14C2E52090200C87D0C /* CounterTests.m */; };
+		54C1D1522E52090400C87D0C /* CounterUITests.m in Sources */ = {isa = PBXBuildFile; fileRef = 54C1D14F2E52090400C87D0C /* CounterUITests.m */; };
+		54C1D1532E52090400C87D0C /* CounterUITestsLaunchTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 54C1D1502E52090400C87D0C /* CounterUITestsLaunchTests.m */; };
+		54C1D19A2E52092700C87D0C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 54C1D18C2E52092700C87D0C /* Assets.xcassets */; };
+		54C1D19B2E52092700C87D0C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 54C1D1902E52092700C87D0C /* LaunchScreen.storyboard */; };
+		54C1D19C2E52092700C87D0C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 54C1D1932E52092700C87D0C /* Main.storyboard */; };
+		54C1D19D2E52092700C87D0C /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 54C1D18B2E52092700C87D0C /* AppDelegate.m */; };
+		54C1D19E2E52092700C87D0C /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 54C1D1912E52092700C87D0C /* main.m */; };
+		54C1D19F2E52092700C87D0C /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 54C1D1952E52092700C87D0C /* SceneDelegate.m */; };
+		54C1D1A12E52092700C87D0C /* CounterObjC.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 54C1D18D2E52092700C87D0C /* CounterObjC.xcdatamodeld */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		54C1D1162E5208FA00C87D0C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,41 +41,31 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		54C1D0F72E5208FA00C87D0C /* Counter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Counter.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		54C1D1152E5208FA00C87D0C /* CounterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CounterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		54C1D11F2E5208FA00C87D0C /* CounterUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CounterUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5400E8EF2E521AC1006FA4C8 /* CoreDataStack.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CoreDataStack.h; sourceTree = "<group>"; };
+		5400E8F02E521AC1006FA4C8 /* CoreDataStack.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CoreDataStack.m; sourceTree = "<group>"; };
+		5400E8F32E5225D6006FA4C8 /* CountersListViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CountersListViewController.h; sourceTree = "<group>"; };
+		5400E8F42E5225D6006FA4C8 /* CountersListViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CountersListViewController.m; sourceTree = "<group>"; };
+		540B755A2E521033000E512A /* Counter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Counter.h; sourceTree = "<group>"; };
+		540B755B2E521033000E512A /* Counter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Counter.m; sourceTree = "<group>"; };
+		54C09AE82E52E07D00ED45BF /* CounterDetailViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CounterDetailViewController.h; sourceTree = "<group>"; };
+		54C09AE92E52E07D00ED45BF /* CounterDetailViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CounterDetailViewController.m; sourceTree = "<group>"; };
+		54C1D0F72E5208FA00C87D0C /* CounterObjC.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CounterObjC.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		54C1D1152E5208FA00C87D0C /* CounterObjCTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CounterObjCTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		54C1D11F2E5208FA00C87D0C /* CounterObjCUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CounterObjCUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		54C1D14C2E52090200C87D0C /* CounterTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CounterTests.m; sourceTree = "<group>"; };
+		54C1D14F2E52090400C87D0C /* CounterUITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CounterUITests.m; sourceTree = "<group>"; };
+		54C1D1502E52090400C87D0C /* CounterUITestsLaunchTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CounterUITestsLaunchTests.m; sourceTree = "<group>"; };
+		54C1D18A2E52092700C87D0C /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		54C1D18B2E52092700C87D0C /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		54C1D18C2E52092700C87D0C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		54C1D18E2E52092700C87D0C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		54C1D18F2E52092700C87D0C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		54C1D1912E52092700C87D0C /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		54C1D1922E52092700C87D0C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		54C1D1942E52092700C87D0C /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
+		54C1D1952E52092700C87D0C /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
+		54C1D1992E52092700C87D0C /* CounterObjC.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = CounterObjC.xcdatamodel; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		54C1D1272E5208FA00C87D0C /* Exceptions for "Counter" folder in "Counter" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 54C1D0F62E5208FA00C87D0C /* Counter */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		54C1D0F92E5208FA00C87D0C /* Counter */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				54C1D1272E5208FA00C87D0C /* Exceptions for "Counter" folder in "Counter" target */,
-			);
-			path = Counter;
-			sourceTree = "<group>";
-		};
-		54C1D1182E5208FA00C87D0C /* CounterTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = CounterTests;
-			sourceTree = "<group>";
-		};
-		54C1D1222E5208FA00C87D0C /* CounterUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = CounterUITests;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		54C1D0F42E5208FA00C87D0C /* Frameworks */ = {
@@ -85,12 +92,66 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		5400E8F22E521BCC006FA4C8 /* ManagedObjects */ = {
+			isa = PBXGroup;
+			children = (
+				540B755A2E521033000E512A /* Counter.h */,
+				540B755B2E521033000E512A /* Counter.m */,
+				54C1D18D2E52092700C87D0C /* CounterObjC.xcdatamodeld */,
+			);
+			name = ManagedObjects;
+			sourceTree = "<group>";
+		};
+		540B75462E520AEF000E512A /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				54C1D18A2E52092700C87D0C /* AppDelegate.h */,
+				54C1D18B2E52092700C87D0C /* AppDelegate.m */,
+				54C1D1942E52092700C87D0C /* SceneDelegate.h */,
+				54C1D1952E52092700C87D0C /* SceneDelegate.m */,
+				54C1D1912E52092700C87D0C /* main.m */,
+			);
+			name = Support;
+			sourceTree = "<group>";
+		};
+		540B75472E520B06000E512A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				54C1D18C2E52092700C87D0C /* Assets.xcassets */,
+				54C1D18E2E52092700C87D0C /* Info.plist */,
+				54C1D1902E52092700C87D0C /* LaunchScreen.storyboard */,
+				54C1D1932E52092700C87D0C /* Main.storyboard */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		540B75482E520B1C000E512A /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				5400E8F22E521BCC006FA4C8 /* ManagedObjects */,
+				5400E8EF2E521AC1006FA4C8 /* CoreDataStack.h */,
+				5400E8F02E521AC1006FA4C8 /* CoreDataStack.m */,
+			);
+			name = Model;
+			sourceTree = "<group>";
+		};
+		540B754F2E520C21000E512A /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				5400E8F32E5225D6006FA4C8 /* CountersListViewController.h */,
+				5400E8F42E5225D6006FA4C8 /* CountersListViewController.m */,
+				54C09AE82E52E07D00ED45BF /* CounterDetailViewController.h */,
+				54C09AE92E52E07D00ED45BF /* CounterDetailViewController.m */,
+			);
+			name = Screens;
+			sourceTree = "<group>";
+		};
 		54C1D0EE2E5208FA00C87D0C = {
 			isa = PBXGroup;
 			children = (
-				54C1D0F92E5208FA00C87D0C /* Counter */,
-				54C1D1182E5208FA00C87D0C /* CounterTests */,
-				54C1D1222E5208FA00C87D0C /* CounterUITests */,
+				54C1D1982E52092700C87D0C /* CounterObjC */,
+				54C1D14D2E52090200C87D0C /* CounterObjCTests */,
+				54C1D1512E52090400C87D0C /* CounterObjCUITests */,
 				54C1D0F82E5208FA00C87D0C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -98,19 +159,47 @@
 		54C1D0F82E5208FA00C87D0C /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				54C1D0F72E5208FA00C87D0C /* Counter.app */,
-				54C1D1152E5208FA00C87D0C /* CounterTests.xctest */,
-				54C1D11F2E5208FA00C87D0C /* CounterUITests.xctest */,
+				54C1D0F72E5208FA00C87D0C /* CounterObjC.app */,
+				54C1D1152E5208FA00C87D0C /* CounterObjCTests.xctest */,
+				54C1D11F2E5208FA00C87D0C /* CounterObjCUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		54C1D14D2E52090200C87D0C /* CounterObjCTests */ = {
+			isa = PBXGroup;
+			children = (
+				54C1D14C2E52090200C87D0C /* CounterTests.m */,
+			);
+			path = CounterObjCTests;
+			sourceTree = "<group>";
+		};
+		54C1D1512E52090400C87D0C /* CounterObjCUITests */ = {
+			isa = PBXGroup;
+			children = (
+				54C1D14F2E52090400C87D0C /* CounterUITests.m */,
+				54C1D1502E52090400C87D0C /* CounterUITestsLaunchTests.m */,
+			);
+			path = CounterObjCUITests;
+			sourceTree = "<group>";
+		};
+		54C1D1982E52092700C87D0C /* CounterObjC */ = {
+			isa = PBXGroup;
+			children = (
+				540B754F2E520C21000E512A /* Screens */,
+				540B75462E520AEF000E512A /* Support */,
+				540B75482E520B1C000E512A /* Model */,
+				540B75472E520B06000E512A /* Resources */,
+			);
+			path = CounterObjC;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		54C1D0F62E5208FA00C87D0C /* Counter */ = {
+		54C1D0F62E5208FA00C87D0C /* CounterObjC */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 54C1D1282E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "Counter" */;
+			buildConfigurationList = 54C1D1282E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "CounterObjC" */;
 			buildPhases = (
 				54C1D0F32E5208FA00C87D0C /* Sources */,
 				54C1D0F42E5208FA00C87D0C /* Frameworks */,
@@ -120,19 +209,16 @@
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				54C1D0F92E5208FA00C87D0C /* Counter */,
-			);
-			name = Counter;
+			name = CounterObjC;
 			packageProductDependencies = (
 			);
 			productName = Counter;
-			productReference = 54C1D0F72E5208FA00C87D0C /* Counter.app */;
+			productReference = 54C1D0F72E5208FA00C87D0C /* CounterObjC.app */;
 			productType = "com.apple.product-type.application";
 		};
-		54C1D1142E5208FA00C87D0C /* CounterTests */ = {
+		54C1D1142E5208FA00C87D0C /* CounterObjCTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 54C1D12D2E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "CounterTests" */;
+			buildConfigurationList = 54C1D12D2E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "CounterObjCTests" */;
 			buildPhases = (
 				54C1D1112E5208FA00C87D0C /* Sources */,
 				54C1D1122E5208FA00C87D0C /* Frameworks */,
@@ -143,19 +229,16 @@
 			dependencies = (
 				54C1D1172E5208FA00C87D0C /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				54C1D1182E5208FA00C87D0C /* CounterTests */,
-			);
-			name = CounterTests;
+			name = CounterObjCTests;
 			packageProductDependencies = (
 			);
 			productName = CounterTests;
-			productReference = 54C1D1152E5208FA00C87D0C /* CounterTests.xctest */;
+			productReference = 54C1D1152E5208FA00C87D0C /* CounterObjCTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		54C1D11E2E5208FA00C87D0C /* CounterUITests */ = {
+		54C1D11E2E5208FA00C87D0C /* CounterObjCUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 54C1D1302E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "CounterUITests" */;
+			buildConfigurationList = 54C1D1302E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "CounterObjCUITests" */;
 			buildPhases = (
 				54C1D11B2E5208FA00C87D0C /* Sources */,
 				54C1D11C2E5208FA00C87D0C /* Frameworks */,
@@ -166,14 +249,11 @@
 			dependencies = (
 				54C1D1212E5208FA00C87D0C /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				54C1D1222E5208FA00C87D0C /* CounterUITests */,
-			);
-			name = CounterUITests;
+			name = CounterObjCUITests;
 			packageProductDependencies = (
 			);
 			productName = CounterUITests;
-			productReference = 54C1D11F2E5208FA00C87D0C /* CounterUITests.xctest */;
+			productReference = 54C1D11F2E5208FA00C87D0C /* CounterObjCUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -198,7 +278,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 54C1D0F22E5208FA00C87D0C /* Build configuration list for PBXProject "Counter" */;
+			buildConfigurationList = 54C1D0F22E5208FA00C87D0C /* Build configuration list for PBXProject "CounterObjC" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -212,9 +292,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				54C1D0F62E5208FA00C87D0C /* Counter */,
-				54C1D1142E5208FA00C87D0C /* CounterTests */,
-				54C1D11E2E5208FA00C87D0C /* CounterUITests */,
+				54C1D0F62E5208FA00C87D0C /* CounterObjC */,
+				54C1D1142E5208FA00C87D0C /* CounterObjCTests */,
+				54C1D11E2E5208FA00C87D0C /* CounterObjCUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -224,6 +304,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				54C1D19A2E52092700C87D0C /* Assets.xcassets in Resources */,
+				54C1D19B2E52092700C87D0C /* LaunchScreen.storyboard in Resources */,
+				54C1D19C2E52092700C87D0C /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -248,6 +331,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				540B755E2E521033000E512A /* Counter.m in Sources */,
+				54C1D19D2E52092700C87D0C /* AppDelegate.m in Sources */,
+				54C09AEA2E52E07D00ED45BF /* CounterDetailViewController.m in Sources */,
+				5400E8F12E521AC1006FA4C8 /* CoreDataStack.m in Sources */,
+				54C1D19E2E52092700C87D0C /* main.m in Sources */,
+				54C1D19F2E52092700C87D0C /* SceneDelegate.m in Sources */,
+				5400E8F52E5225D6006FA4C8 /* CountersListViewController.m in Sources */,
+				54C1D1A12E52092700C87D0C /* CounterObjC.xcdatamodeld in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -255,6 +346,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				54C1D14E2E52090200C87D0C /* CounterTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -262,6 +354,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				54C1D1522E52090400C87D0C /* CounterUITests.m in Sources */,
+				54C1D1532E52090400C87D0C /* CounterUITestsLaunchTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -270,15 +364,34 @@
 /* Begin PBXTargetDependency section */
 		54C1D1172E5208FA00C87D0C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 54C1D0F62E5208FA00C87D0C /* Counter */;
+			target = 54C1D0F62E5208FA00C87D0C /* CounterObjC */;
 			targetProxy = 54C1D1162E5208FA00C87D0C /* PBXContainerItemProxy */;
 		};
 		54C1D1212E5208FA00C87D0C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 54C1D0F62E5208FA00C87D0C /* Counter */;
+			target = 54C1D0F62E5208FA00C87D0C /* CounterObjC */;
 			targetProxy = 54C1D1202E5208FA00C87D0C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		54C1D1902E52092700C87D0C /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				54C1D18F2E52092700C87D0C /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		54C1D1932E52092700C87D0C /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				54C1D1922E52092700C87D0C /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		54C1D1292E5208FA00C87D0C /* Debug */ = {
@@ -290,12 +403,13 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = S4K2Q4C32L;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Counter/Info.plist;
+				INFOPLIST_FILE = CounterObjC/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -318,12 +432,13 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = S4K2Q4C32L;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Counter/Info.plist;
+				INFOPLIST_FILE = CounterObjC/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -470,7 +585,7 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Counter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Counter";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CounterObjC.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CounterObjC";
 			};
 			name = Debug;
 		};
@@ -489,7 +604,7 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Counter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Counter";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CounterObjC.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CounterObjC";
 			};
 			name = Release;
 		};
@@ -530,7 +645,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		54C1D0F22E5208FA00C87D0C /* Build configuration list for PBXProject "Counter" */ = {
+		54C1D0F22E5208FA00C87D0C /* Build configuration list for PBXProject "CounterObjC" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				54C1D12B2E5208FA00C87D0C /* Debug */,
@@ -539,7 +654,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		54C1D1282E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "Counter" */ = {
+		54C1D1282E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "CounterObjC" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				54C1D1292E5208FA00C87D0C /* Debug */,
@@ -548,7 +663,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		54C1D12D2E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "CounterTests" */ = {
+		54C1D12D2E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "CounterObjCTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				54C1D12E2E5208FA00C87D0C /* Debug */,
@@ -557,7 +672,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		54C1D1302E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "CounterUITests" */ = {
+		54C1D1302E5208FA00C87D0C /* Build configuration list for PBXNativeTarget "CounterObjCUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				54C1D1312E5208FA00C87D0C /* Debug */,
@@ -567,6 +682,19 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		54C1D18D2E52092700C87D0C /* CounterObjC.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				54C1D1992E52092700C87D0C /* CounterObjC.xcdatamodel */,
+			);
+			currentVersion = 54C1D1992E52092700C87D0C /* CounterObjC.xcdatamodel */;
+			path = CounterObjC.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
 	};
 	rootObject = 54C1D0EF2E5208FA00C87D0C /* Project object */;
 }

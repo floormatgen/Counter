@@ -8,17 +8,37 @@
 #import "SceneDelegate.h"
 #import "AppDelegate.h"
 
+#import <OSLog/OSLog.h>
+
+#import "CoreDataStack.h"
+#import "CountersListViewController.h"
+
 @interface SceneDelegate ()
+
+@property(nonatomic, null_unspecified) CoreDataStack *coreDataStack;
+
+- (void)tryToSaveViewContext;
+
+// MARK: Debug
+@property(nonatomic, nonnull) os_log_t logger;
 
 @end
 
 @implementation SceneDelegate
 
 
+// MARK: - Scene Delegate
+
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions {
     // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
     // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
     // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
+    
+    // Set the core data stack for the root view controller
+    CoreDataStack *coreDataStack = [CoreDataStack sharedStack];
+    CountersListViewController *countersListViewController = (CountersListViewController *)[(UINavigationController *)[self.window rootViewController] topViewController];
+    [countersListViewController setCoreDataStack:coreDataStack];
+    self.coreDataStack = coreDataStack;
 }
 
 
@@ -52,10 +72,28 @@
     // Called as the scene transitions from the foreground to the background.
     // Use this method to save data, release shared resources, and store enough scene-specific state information
     // to restore the scene back to its current state.
-
-    // Save changes in the application's managed object context when the application transitions to the background.
-    [(AppDelegate *)UIApplication.sharedApplication.delegate saveContext];
+    [self tryToSaveViewContext];
 }
 
+
+// MARK: - Saving
+
+- (void)tryToSaveViewContext {
+    NSError *error;
+    if (![self.coreDataStack saveViewContextIfNeededWithError:&error]) {
+        os_log_error(self.logger, "Failed to save viewContext with error: %@", [error description]);
+    } else {
+        os_log_info(self.logger, "Successfully saved context.");
+    }
+}
+
+
+// MARK: - Debug
+
+- (os_log_t)logger {
+    if (_logger) return _logger;
+    _logger = os_log_create("CounterObjC", "SceneDelegate");
+    return _logger;
+}
 
 @end
