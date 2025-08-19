@@ -18,11 +18,15 @@
 // MARK: Views
 @property(nonatomic, readonly, null_unspecified) UICollectionView *collectionView;
 
+// MARK: Actions
+- (void)renameCounterWithID:(NSManagedObjectID *)objectID;
+
 // MARK: Collection View
 @property(nonatomic, readonly, null_unspecified) UICollectionViewDiffableDataSource *dataSource;
 - (UICollectionViewLayout *)createCollectionViewLayout;
 
 - (void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath;
+- (UIContextMenuConfiguration *)collectionView:(UICollectionView *)collectionView contextMenuConfigurationForItemAtIndexPath:(nonnull NSIndexPath *)indexPath point:(CGPoint)point;
 
 // MARK: Core Data
 @property(nonatomic, readonly, null_unspecified) NSManagedObjectContext *context;
@@ -102,6 +106,41 @@
     os_log_debug(self.logger, "Created new counter: %@", [newCounter description]);
 }
 
+- (void)renameCounterWithID:(NSManagedObjectID *)objectID {
+    Counter *counter = [self.context objectWithID:objectID];
+    
+    NSString *alertTitle = [NSString stringWithFormat:@"Rename \"%@\"", counter.name];
+    NSString *message = @"Change the name of the counter.";
+    
+    UIAlertController *renameAlert = [UIAlertController alertControllerWithTitle:alertTitle
+                                                                         message:message
+                                                                  preferredStyle:UIAlertControllerStyleAlert];
+    
+    [renameAlert addTextFieldWithConfigurationHandler:^(UITextField * _Nonnull textField) {
+        textField.placeholder = @"New Name...";
+    }];
+    
+    __weak UIAlertController *weakAlert = renameAlert;
+    UIAlertAction *renameAction = [UIAlertAction actionWithTitle:@"Rename"
+                                                           style:UIAlertActionStyleDefault
+                                                         handler:^(UIAlertAction * _Nonnull action) {
+        UIAlertController *alert = weakAlert;
+        if (alert == nil) return;
+        
+        UITextField *renameField = [alert.textFields objectAtIndex:0];
+        counter.name = renameField.text;
+    }];
+    
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel"
+                                                           style:UIAlertActionStyleCancel
+                                                         handler:nil];
+    
+    [renameAlert addAction:renameAction];
+    [renameAlert addAction:cancelAction];
+    
+    [self presentViewController:renameAlert animated:YES completion:nil];
+    
+}
 
 // MARK: - Collection View
 
@@ -111,6 +150,22 @@
     
     __weak CountersListViewController *weakSelf = self;
     [configuration setTrailingSwipeActionsConfigurationProvider:^UISwipeActionsConfiguration * _Nullable(NSIndexPath * _Nonnull indexPath) {
+        
+        UIContextualAction *renameAction = [UIContextualAction
+                                            contextualActionWithStyle:UIContextualActionStyleNormal
+                                            title:@"Rename"
+                                            handler:^(UIContextualAction * _Nonnull action, UICollectionViewListCell * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
+            if (!weakSelf) return completionHandler(NO);
+            CountersListViewController *self = weakSelf;
+            
+            NSManagedObjectID *counterID = [self.dataSource itemIdentifierForIndexPath:indexPath];
+            [self renameCounterWithID:counterID];
+            
+            return completionHandler(YES);
+        }];
+        
+        renameAction.backgroundColor = [UIColor systemCyanColor];
+        renameAction.image = [UIImage systemImageNamed:@"pencil"];
         
         UIContextualAction *deleteAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive title:@"Delete" handler:^(UIContextualAction * _Nonnull action, UICollectionViewListCell * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
             if (!weakSelf) return completionHandler(NO);
@@ -128,6 +183,7 @@
         
         return [UISwipeActionsConfiguration configurationWithActions:@[
             deleteAction,
+            renameAction,
         ]];
     }];
     
@@ -164,9 +220,52 @@
     self.collectionView.delegate = self;
 }
 
+// MARK: Delegate Methods
+
 - (void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
     NSManagedObjectID *counterID = [self.dataSource itemIdentifierForIndexPath:indexPath];
     [self performSegueWithIdentifier:@"showCounterDetail" sender:counterID];
+}
+
+- (UIContextMenuConfiguration *)collectionView:(UICollectionView *)collectionView contextMenuConfigurationForItemAtIndexPath:(NSIndexPath *)indexPath point:(CGPoint)point {
+    
+    __weak CountersListViewController *weakSelf = self;
+    
+    UIAction *renameAction = [UIAction actionWithHandler:^(UIAction * _Nonnull action) {
+        CountersListViewController *self = weakSelf;
+        if (self == nil) return;
+        
+        os_log_info(self.logger, "Rename requested");
+        NSManagedObjectID *counterID = [self.dataSource itemIdentifierForIndexPath:indexPath];
+        [self renameCounterWithID:counterID];
+    }];
+    
+    renameAction.title = @"Rename";
+    renameAction.image = [UIImage systemImageNamed:@"pencil"];
+    
+    UIAction *deleteAction = [UIAction actionWithHandler:^(UIAction * _Nonnull action) {
+        CountersListViewController *self = weakSelf;
+        if (self == nil) return;
+        
+        NSManagedObjectID *counterID = [self.dataSource itemIdentifierForIndexPath:indexPath];
+        Counter *counter = [self.context objectWithID:counterID];
+        [self.context deleteObject:counter];
+    }];
+    
+    deleteAction.title = @"Delete";
+    deleteAction.attributes = UIMenuElementAttributesDestructive;
+    deleteAction.image = [UIImage systemImageNamed:@"trash"];
+    
+    UIMenu *contextMenu = [UIMenu menuWithChildren:@[
+        renameAction,
+        deleteAction,
+    ]];
+    
+    return [UIContextMenuConfiguration configurationWithIdentifier:nil
+                                                   previewProvider:nil
+                                                    actionProvider:^UIMenu * _Nullable(NSArray<UIMenuElement *> * _Nonnull suggestedActions) {
+        return contextMenu;
+    }];
 }
 
 
